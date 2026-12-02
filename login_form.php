@@ -15,7 +15,7 @@
     ?>
 
 
-        <h1>Welcome to Byte me!</h1>
+        <h1>Welcome back to Byte me!</h1>
         <form id = "login-form" action="login.php" method="post">
             <input type="email" name="email" placeholder="Email">
             <input type="password" name="password" placeholder="Password">
