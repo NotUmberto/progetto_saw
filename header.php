@@ -1,0 +1,24 @@
+<?php
+    if (!isset($_SESSION['login'])) {
+        $_SESSION['login'] = false;
+    }
+
+    if ($_SESSION['login'] == true) { 
+        //mostri il menu per i loggati
+        echo <<<STAMPA
+        <div class="header-logged">
+                <a href="..."> primo link </a>
+                <a href="..."> secondo link </a>
+                <a href="..."> terzo link </a>
+            </div>
+        STAMPA;
+    } else {
+        //mostri il menu per i non loggati
+        echo <<<STAMPA
+        <div class="header-not-logged">
+                <a href="login_form.php"> Login </a>
+                <a href="register_form.php"> Register </a>
+            </div>
+        STAMPA;
+    }
+?>
