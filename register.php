@@ -8,6 +8,31 @@
         $password = $_POST['password'];
         $confirm_password = $_POST['confirm_password'];
 
+        if (empty($username) || empty($email) || empty($password) || empty($confirm_password)) {
+            echo "<h3>Tutti i campi sono obbligatori</h3>";
+            echo "<h3>Verrai reindirizzato alla pagina di registrazione tra 3 secondi...</h3>";
+            sleep(3);
+            header("Location: register_form.php");
+            exit();
+        }
+
+        if (strlen($password) < 8) {
+            echo "<h3>La password deve essere lunga almeno 8 caratteri</h3>";
+            echo "<h3>Verrai reindirizzato alla pagina di registrazione tra 3 secondi...</h3>";
+            sleep(3);
+            header("Location: register_form.php");
+            exit();
+        }
+
+        //controlliamo se contiene almeno un numero, un carattere speciale e una lettera maiuscola
+        if (!preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[\W]/', $password)) {
+            echo "<h3>La password deve contenere almeno una lettera maiuscola, un numero e un carattere speciale</h3>";
+            echo "<h3>Verrai reindirizzato alla pagina di registrazione tra 3 secondi...</h3>";
+            sleep(3);
+            header("Location: register_form.php");
+            exit();
+        }
+
         if ($password !== $confirm_password) {
             echo "<h3>Le password non corrispondono</h3>";
             echo "<h3>Verrai reindirizzato alla pagina di registrazione tra 3 secondi...</h3>";
