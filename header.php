@@ -6,7 +6,7 @@
     if ($_SESSION['login'] == true) { 
         //mostri il menu per i loggati
         echo <<<STAMPA
-        <div class="header-logged">
+        <div class="header" id="header-logged">
                 <a href="..."> primo link </a>
                 <a href="..."> secondo link </a>
                 <a href="..."> terzo link </a>
@@ -16,7 +16,7 @@
     } else {
         //mostri il menu per i non loggati
         echo <<<STAMPA
-        <div class="header-not-logged">
+        <div class="header" id="header-not-logged">
                 <a href="login_form.php"> Login </a>
                 <a href="register_form.php"> Register </a>
             </div>
