@@ -32,10 +32,13 @@
         }
 
         $row = mysqli_fetch_assoc($result);
-        //password_verify($password, $row['hash'])
-        if ($password === $row['hash']) {
+        if (password_verify($password, $row['hash'])) {
             $_SESSION['login'] = true;
             $_SESSION['email'] = $email;
+
+            mysqli_free_result($result);
+            mysqli_close($conn);
+
             header("Location: intranet.php");
             exit();
         } else {
